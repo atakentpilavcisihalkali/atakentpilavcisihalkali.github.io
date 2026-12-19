@@ -950,6 +950,19 @@
       font-family: Georgia, serif;
       font-size: 1rem
     }
+    .address-section select,
+    .address-section input {
+      min-height:48px;
+      border:1px solid #80602e;
+      border-radius:12px;
+      background:#120d09;
+      color:var(--text);
+      padding:12px 13px
+    }
+    .address-section select {
+      appearance:auto;
+      margin-top:8px
+    }
 
     .custom-address {
       display: none;
@@ -1017,6 +1030,20 @@
 
     .payment-choice.disabled {
       opacity: .6
+    }
+
+    @media(min-width:781px) {
+      #drawer {
+        width:min(460px,46vw) !important;
+        padding:24px 24px !important
+      }
+      .address-section {
+        padding:16px
+      }
+      .address-section select,
+      .address-section input {
+        min-height:50px
+      }
     }
 
     @media(max-width:520px) {
