@@ -38,7 +38,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:650 16px/1.55 Inter,Ar
 .site-header nav a.active{
   font-family:Inter,Arial,Helvetica,sans-serif!important;
   font-size:.85rem!important;
-  font-weight:900!important;
+  font-weight:700!important;
   line-height:1.2!important;
   letter-spacing:.12em!important;
   text-transform:uppercase!important
@@ -75,6 +75,45 @@ h1,h2,.brand-name b{font-family:Georgia,serif}
 .cart-button{position:fixed;right:18px;bottom:82px;z-index:30;padding:12px 18px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1008;font-weight:900;text-decoration:none;box-shadow:0 10px 30px #0008}
 .cart-button b{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-left:7px;border-radius:50%;background:#1a1008;color:#fff}
 .bottom-menu{display:none!important}
+
+/* Kilitli üst çerçeve ve içerik sınırları */
+.site-header,
+.site-header *{box-sizing:border-box!important}
+.site-header{
+  max-width:100vw!important;
+  overflow:hidden!important
+}
+.site-header .logo{
+  min-width:0!important;
+  max-width:100%!important
+}
+.site-header .brand-name{
+  min-width:0!important;
+  max-width:100%!important;
+  overflow:hidden!important
+}
+.site-header nav{
+  min-width:0!important;
+  max-width:100%!important
+}
+.site-header nav a,
+.site-header nav a:link,
+.site-header nav a:visited,
+.site-header nav a:hover,
+.site-header nav a:active,
+.site-header nav a:focus,
+.site-header nav a.active{
+  font-weight:700!important;
+  overflow:hidden!important;
+  white-space:normal!important
+}
+@media(max-width:780px){
+  .site-header{height:112px!important;min-height:112px!important;width:100%!important}
+  .site-header nav{width:340px!important;max-width:calc(100vw - 20px)!important}
+  .site-header nav a{min-width:0!important}
+  .site-header .brand-name b{font-size:1rem!important}
+  .site-header .brand-name small{font-size:.42rem!important}
+}
 .contact-card{padding:32px;background:linear-gradient(145deg,#21170f,#120d09);border-color:#d4a24c66}
 .contact-kick{color:var(--gold);font-size:.72rem;text-transform:uppercase;letter-spacing:.28em;font-weight:900}
 .contact-card h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:8px 0 16px}
@@ -222,4 +261,16 @@ h1,h2,.brand-name b{font-family:Georgia,serif}
   .loc{width:100%!important;max-width:100%!important;margin:0!important;padding:0 4vw!important;box-sizing:border-box!important}
   .loc>.box,.loc>.map-frame{width:100%!important;max-width:100%!important;overflow:hidden!important}
   .map-frame iframe{display:block!important;width:100%!important;max-width:100%!important}
+}
+
+/* Final navigation typography lock */
+.site-header nav a,
+.site-header nav a:link,
+.site-header nav a:visited,
+.site-header nav a:hover,
+.site-header nav a:active,
+.site-header nav a:focus,
+.site-header nav a.active{
+  font-weight:700!important;
+  font-style:normal!important
 }
