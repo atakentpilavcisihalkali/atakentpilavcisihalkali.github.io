@@ -129,7 +129,7 @@ h1,h2,.brand-name b{font-family:Georgia,serif}
 
 @media(max-width:780px){
   .cart-button{
-    display:flex!important;
+    display:none;
     position:fixed!important;
     right:10px!important;
     bottom:10px!important;
@@ -250,7 +250,7 @@ h1,h2,.brand-name b{font-family:Georgia,serif}
   .grid .info p{min-height:0!important;margin:0 0 8px!important;font-size:.72rem!important;line-height:1.35!important}
   .grid .row{margin-top:auto!important}
   .grid .add{width:36px!important;height:36px!important}
-  .cart-button{display:flex!important;align-items:center!important;right:10px!important;bottom:10px!important;z-index:35!important;min-height:48px!important;padding:10px 14px!important}
+  .cart-button{align-items:center!important;right:10px!important;bottom:10px!important;z-index:35!important;min-height:48px!important;padding:10px 14px!important}
   .site-header{
     height:112px!important;min-height:112px!important;
     display:grid!important;grid-template-columns:1fr!important;
