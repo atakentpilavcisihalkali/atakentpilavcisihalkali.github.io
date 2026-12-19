@@ -1,0 +1,16 @@
+ATAKENT PILAVCISI - URUN GORSELLERINI DUZENLEME
+
+Web sitesindeki urun gorselleri assets/products/ klasorundedir.
+
+Mevcut resmi degistirmek:
+1. assets/products klasorunu acin.
+2. Degistirmek istediginiz urunun product-01.webp, product-02.webp gibi dosyasini bulun.
+3. Yeni fotografi ayni dosya adi ve .webp uzantisiyla kaydedip eski dosyanin yerine koyun.
+4. Siteyi yeniden yayinlayin. Urun-fotograf eslesmesi korunur.
+
+Gorsel eklemek veya kaldirmak:
+- Yeni bir urun gorseli eklemek icin urun kartinin HTML/JavaScript listesindeki ilgili urune yeni bir dosya adi tanimlanmalidir.
+- Bir urunu siteden kaldirmak icin urun listesindeki ilgili urun satiri kaldirilir; yalnizca fotograf dosyasini silmek urun kartini kaldirmaz.
+- Dosya adlari product-01.webp, product-02.webp seklinde tutulur. Kareye yakin, net, urunu tek basina gosteren WebP/JPG fotograf kullanin.
+
+Not: Bu site su an statik dosyalardan olusur. Kalici bir yonetim paneli ve her cihazdan fotograf yukleme icin hosting tarafinda CMS/backend gerekir. Bu surumde gorseller klasorden kolayca degistirilir; dosyalari yayinlamadan once yedek alin.

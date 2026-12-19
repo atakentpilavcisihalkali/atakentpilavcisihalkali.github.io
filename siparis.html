@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sipariş Ver | Atakent Pilavcısı Halkalı</title>
+<meta name="description" content="Atakent Pilavcısı menüsünden seçim yapın ve WhatsApp ile siparişinizi gönderin.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:title" content="Online Sipariş | Atakent Pilavcısı Halkalı">
+<meta property="og:description" content="Menüden seçim yapın, siparişinizi WhatsApp üzerinden gönderin.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.atakentpilavcisi.com/siparis.html">
+<meta property="og:image" content="https://www.atakentpilavcisi.com/assets/customer/chicken-rice.webp">
+<link rel="canonical" href="https://www.atakentpilavcisi.com/siparis.html">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.order-panel-backdrop{position:fixed;inset:0;z-index:40;background:#080604cc;backdrop-filter:blur(8px)}
+.order-panel{
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;
+  z-index:50;width:min(520px,100vw)!important;max-width:100vw!important;
+  margin:0!important;padding:84px 22px 24px!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  box-sizing:border-box!important;
+  border-left:1px solid #d4a24c55;
+  background:#17100a;
+  box-shadow:-24px 0 70px #000b;
+  animation:orderSlideIn .32s ease-out
+}
+.order-panel *{box-sizing:border-box!important}
+.order-panel-header{
+  position:absolute;z-index:2;top:0;left:0;right:0;height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 22px;border-bottom:1px solid #d4a24c30;
+  background:#17100af2
+}
+.order-panel-header h2{margin:0;font-family:Georgia,serif;color:var(--gold2);font-size:1.35rem}
+.order-close{width:42px;height:42px;border:1px solid #d4a24c80;border-radius:50%;background:#21170f;color:var(--text);font-size:1.45rem;cursor:pointer}
+.order-panel .page-hero{display:none}
+.order-panel .content-section{width:100%;max-width:none!important;padding:0!important;margin:0!important}
+.order-panel>.content-section>.btn{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0 0 14px}
+.order-panel .cart-lines{display:grid;gap:8px;margin:0 0 10px}
+.order-panel .cart-line{
+  width:100%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;padding:12px 14px!important;
+  border:1px solid #d4a24c30;border-radius:14px;background:#21170f
+}
+.order-panel .cart-line>span:first-child{min-width:0;font-weight:800}
+.order-panel .cart-line>span:first-child small{display:block;color:var(--muted);font-size:.78rem}
+.order-panel .cart-line>span:last-child{flex:0 0 auto!important;white-space:nowrap!important}
+.order-panel .cart-line button{width:32px;height:32px;border:1px solid #d4a24c80;border-radius:50%;background:#120d09;color:var(--text);font-size:1.05rem}
+.order-panel .empty-cart{text-align:center;padding:18px;border:1px dashed #d4a24c55;border-radius:14px;color:var(--muted)}
+.order-total{display:flex!important;align-items:center;justify-content:space-between;margin:12px 0;padding:14px 2px;border-top:1px solid #d4a24c30;border-bottom:1px solid #d4a24c30;color:var(--gold2)}
+.order-form{display:grid;gap:12px;margin-top:14px}
+.order-form input,.order-form textarea,.order-form select{
+  width:100%!important;min-height:48px;
+  border:1px solid #80602e;border-radius:12px;
+  background:#120d09;color:var(--text);
+  padding:12px 14px;font:700 15px/1.2 Inter,Arial,sans-serif;
+  outline:none
+}
+.order-form input:focus,.order-form textarea:focus,.order-form select:focus{border-color:var(--gold2);box-shadow:0 0 0 3px #d4a24c22}
+.order-form textarea{min-height:82px!important;resize:vertical}
+.order-address{display:grid;gap:10px;padding:14px;border:1px solid #d4a24c55;border-radius:16px;background:#21170f}
+.order-address h2{margin:0 0 2px;color:var(--gold2);font-size:1.05rem}
+.order-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px}
+.order-grid>div{min-width:0}
+.custom-address{display:none}.custom-address.show{display:block}
+.order-panel .order-form>.btn,.order-panel .order-form>a.btn{
+  width:100%!important;min-height:50px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  margin:2px 0 0;text-align:center
+}
+@keyframes orderSlideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@media(max-width:520px){
+  .order-panel{width:100vw!important;padding:76px 14px 18px!important;border-left:0}
+  .order-panel-header{height:60px;padding:9px 14px}
+  .order-panel-header h2{font-size:1.18rem}
+  .order-close{width:40px;height:40px}
+  .order-grid{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+  .order-address{padding:12px}
+  .order-panel .cart-line{padding:10px!important}
+  .order-panel .cart-line>span:first-child{font-size:.88rem}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="index.html"><span class="brand-mark">AP</span><span class="brand-name">ATAKENT <b>PİLAVCISI</b><small>HALKALI · LEZZETİN ADRESİ</small></span></a>
+  <nav aria-label="Ana menü"><a href="menu.html">Menü</a><a href="hakkimizda.html">Hakkımızda</a><a href="konum.html">İletişim</a><a class="active" href="siparis.html">Sepet</a></nav>
+</header>
+<div class="order-panel-backdrop" id="orderBackdrop"></div>
+<main class="order-panel">
+  <div class="order-panel-header"><h2>Sipariş Oluştur</h2><button class="order-close" id="orderClose" type="button" aria-label="Kapat">×</button></div>
+  <section class="content-section">
+    <a class="btn" href="menu.html">Menüden Ürün Seç</a>
+    <div class="cart-lines" id="cartLines"></div>
+    <div class="order-total"><b>Toplam</b><strong id="orderTotal">0 ₺</strong></div>
+    <div class="order-form">
+      <input id="orderName" placeholder="Ad Soyad" autocomplete="name">
+      <input id="orderPhone" placeholder="Telefon" inputmode="tel" autocomplete="tel">
+      <div class="order-address">
+        <h2>Teslimat Adresi</h2>
+        <div class="order-grid"><select id="orderCity"><option>İstanbul</option></select><select id="orderDistrict"><option value="">İlçe seçiniz</option><option>Atakent</option><option>Halkalı</option><option>Küçükçekmece</option><option>Sefaköy</option><option>Avcılar</option><option>Bağcılar</option><option>Başakşehir</option></select></div>
+        <select id="orderNeighborhood"><option value="">Önce ilçe seçiniz</option><option>Listede yok - yazacağım</option></select>
+        <input class="custom-address" id="customOrderNeighborhood" placeholder="Mahalle adını yazın" autocomplete="address-level3">
+        <div class="order-grid"><div><select id="orderAvenue"><option value="">Cadde seçiniz</option><option>Listede yok - yazacağım</option></select><input class="custom-address" id="customOrderAvenue" placeholder="Cadde adını yazın"></div><div><select id="orderStreet"><option value="">Sokak seçiniz</option><option>Listede yok - yazacağım</option></select><input class="custom-address" id="customOrderStreet" placeholder="Sokak adını yazın" autocomplete="street-address"></div></div>
+        <div class="order-grid"><div><select id="orderDoor"><option value="">Kapı / bina numarası</option></select><input class="custom-address" id="customOrderDoor" placeholder="Kapı numarasını yazın"></div><div><select id="orderFlat"><option value="">Daire numarası</option></select><input class="custom-address" id="customOrderFlat" placeholder="Daire numarasını yazın"></div></div>
+      </div>
+      <button class="btn o" id="autoAddress" type="button">Konumumu Al ve Adresi Doldur</button>
+      <small id="addressStatus" style="color:var(--gold2);font-weight:800"></small>
+      <textarea id="orderNote" rows="3" placeholder="Sipariş notu"></textarea>
+      <button class="btn" id="sendOrder" type="button">WhatsApp ile Siparişi Gönder</button>
+      <a class="btn o" href="https://www.yemeksepeti.com/restaurant/j8ru/atakent-pilav-and-kahvalti-j8ru" target="_blank" rel="noopener">Yemeksepeti Siparişi</a>
+    </div>
+  </section>
+</main>
+<script>
+var products=[["Tavuklu Pilav",130],["1.5 Porsiyon Tavuklu Pilav",150],["Duble Porsiyon Pilav",200],["Taş Kebabı",120],["Ciğer",120],["Kavurma",120],["Tavuk Suyu Çorba",120],["Mercimek Çorbası",120],["Kuru Fasulye",120],["Karışık Tost",40],["Sucuklu Tost",40],["Kaşarlı Tost",40],["1 Kg Börek",150],["1 Kg Sütlü Börek",150],["Peynirli Börek",150],["Patatesli Börek",150],["Küt Börek",15],["Poğaça Çeşitleri",25],["Dereotlu Poğaça",30],["Açma Çeşitleri",25],["Simit",25],["Çay",25],["Türk Kahvesi",50],["Nescafe",50],["Su",10],["Ayran",20],["Şişe Meşrubatlar",80],["Şişe Ayran",40],["Kutu Ayran",50],["Sade Soda",30]];
+function cart(){try{return JSON.parse(localStorage.getItem("atakentCart")||"{}")}catch(e){return{}}}
+function draw(){var c=cart(),html="",total=0,count=0;Object.keys(c).forEach(function(i){var q=c[i],p=products[i];if(!p||q<1)return;var lineTotal=q*p[1];total+=lineTotal;count+=q;html+='<div class="cart-line"><span>'+p[0]+'<br><small>'+q+' x '+p[1]+' ₺</small></span><span><button data-minus="'+i+'">−</button> '+q+' <button data-plus="'+i+'">+</button></span></div>'});document.getElementById("cartLines").innerHTML=html||'<p class="empty-cart">Sepetiniz boş. Menüden ürün seçin.</p>';document.getElementById("orderTotal").textContent=total.toLocaleString("tr-TR")+" ₺"}
+document.addEventListener("click",function(e){var c=cart();if(e.target.dataset.plus){var i=e.target.dataset.plus;c[i]=(c[i]||0)+1;localStorage.setItem("atakentCart",JSON.stringify(c));draw()}if(e.target.dataset.minus){var i=e.target.dataset.minus;c[i]=(c[i]||0)-1;if(c[i]<=0)delete c[i];localStorage.setItem("atakentCart",JSON.stringify(c));draw()}});
+document.getElementById("autoAddress").onclick=function(){
+ var status=document.getElementById("addressStatus");
+ if(!navigator.geolocation){status.textContent="Bu cihaz konum özelliğini desteklemiyor.";return}
+ status.textContent="Konumunuz alınıyor…";
+ navigator.geolocation.getCurrentPosition(function(pos){
+  var lat=pos.coords.latitude,lon=pos.coords.longitude;
+  fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+encodeURIComponent(lat)+"&lon="+encodeURIComponent(lon)+"&accept-language=tr",{headers:{Accept:"application/json"}}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(data){
+   var a=data.address||{};
+   var district=a.county||a.city_district||a.district||"";
+   var neighborhood=a.suburb||a.neighbourhood||a.quarter||a.village||a.town||"";
+   var road=a.road||a.pedestrian||a.residential||"";
+   if(district){var select=document.getElementById("orderDistrict");for(var i=0;i<select.options.length;i++){if(select.options[i].text.toLower().indexOf(district.toLower())>-1){select.value=select.options[i].text;break}}}
+   updateOrderAddress();
+   if(neighborhood)setAddressSelect("orderNeighborhood",neighborhood.replace(/ Mah\.$/i,"")+" Mah.");
+   if(road){setAddressSelect("orderAvenue",road);setAddressSelect("orderStreet",road)}
+   status.textContent="Konumunuz alındı. Adres alanları otomatik dolduruldu.";
+  }).catch(function(){status.textContent="Konum alındı, ancak açık adres çözümlenemedi."});
+ },function(error){status.textContent=error.code===1?"Konum izni vermediniz.":"Konum alınamadı."},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+};
+function addressValue(selectId,customId){var select=document.getElementById(selectId);return select.value==="Listede yok - yazacağım"?document.getElementById(customId).value.trim():select.value}
+function setAddressSelect(selectId,value){if(!value)return;var select=document.getElementById(selectId),match="";for(var i=0;i<select.options.length;i++){if(select.options[i].text.toLowerCase().indexOf(value.toLowerCase())>-1||value.toLowerCase().indexOf(select.options[i].text.toLowerCase())>-1){match=select.options[i].text;break}}if(match)select.value=match;else{var option=document.createElement("option");option.text=value;option.value=value;select.add(option);select.value=value}}
+function fillOrderAddress(selectId,placeholder,values){var select=document.getElementById(selectId);select.innerHTML='<option value="">'+placeholder+'</option>';values.forEach(function(value){var option=document.createElement("option");option.text=value;option.value=value;select.add(option)});var custom=document.createElement("option");custom.text="Listede yok - yazacağım";custom.value="Listede yok - yazacağım";select.add(custom)}
+var streets=[];for(var s=1;s<=100;s++){streets.push(s+". Sokak")}
+var commonAvenues=["Atatürk Caddesi","Cumhuriyet Caddesi","İstasyon Caddesi","Halkalı Caddesi","Atakent Caddesi","Fatih Caddesi","İstanbul Caddesi","Fevzi Çakmak Caddesi","Beşyol Caddesi","Bağcılar Caddesi","Güneşli Caddesi","Başak Caddesi","Yenibosna Caddesi"];
+var orderAddressLists={
+"Atakent":{neighborhoods:["Atakent Mah.","Halkalı Merkez Mah.","Mehmet Akif Mah.","Tevfik Bey Mah.","İstasyon Mah.","Kanarya Mah."],avenues:commonAvenues,streets:streets},
+"Halkalı":{neighborhoods:["Halkalı Merkez Mah.","Atakent Mah.","İstasyon Mah.","Mehmet Akif Mah.","Tevfik Bey Mah.","Cumhuriyet Mah.","Kanarya Mah.","Söğütlüçeşme Mah."],avenues:commonAvenues,streets:streets},
+"Küçükçekmece":{neighborhoods:["Kanarya Mah.","Cennet Mah.","Söğütlüçeşme Mah.","İnönü Mah.","Yenimahalle Mah.","Sultanmurat Mah.","Cumhuriyet Mah.","Tevfik Bey Mah.","Mehmet Akif Mah.","Atakent Mah.","Halkalı Mah."],avenues:commonAvenues,streets:streets},
+"Sefaköy":{neighborhoods:["Sefaköy Mah.","İnönü Mah.","Cumhuriyet Mah.","Tevfik Bey Mah.","Yeni Mah.","Atakent Mah."],avenues:commonAvenues,streets:streets},
+"Avcılar":{neighborhoods:["Ambarlı Mah.","Cihangir Mah.","Merkez Mah.","Üniversite Mah.","Mustafa Kemal Paşa Mah.","Tahtakale Mah.","Gümüşpala Mah."],avenues:commonAvenues,streets:streets},
+"Bağcılar":{neighborhoods:["Bağlar Mah.","Güneşli Mah.","Demirkapı Mah.","Kirazlı Mah.","Yenimahalle Mah.","Merkez Mah.","Mahmutbey Mah."],avenues:commonAvenues,streets:streets},
+"Başakşehir":{neighborhoods:["Başak Mah.","Ziya Gökalp Mah.","Şahintepe Mah.","Kayabaşı Mah.","Bahçeşehir 1. Kısım Mah.","Bahçeşehir 2. Kısım Mah.","İkitelli OSB Mah."],avenues:["Başak Caddesi","G-143 Caddesi","Toki Caddesi","Metin Oktay Caddesi","Eski Edirne Caddesi","Ziya Gökalp Caddesi","Şahintepe Caddesi"],streets:streets}
+};
+function updateOrderAddress(){var district=document.getElementById("orderDistrict").value,lists=orderAddressLists[district];fillOrderAddress("orderNeighborhood","Mahalle seçiniz",lists?lists.neighborhoods:[]);fillOrderAddress("orderAvenue","Cadde seçiniz",lists?lists.avenues:[]);fillOrderAddress("orderStreet","Sokak seçiniz",lists?lists.streets:[])}
+document.getElementById("orderDistrict").onchange=updateOrderAddress;
+[["orderNeighborhood","customOrderNeighborhood"],["orderAvenue","customOrderAvenue"],["orderStreet","customOrderStreet"],["orderDoor","customOrderDoor"],["orderFlat","customOrderFlat"]].forEach(function(pair){document.getElementById(pair[0]).onchange=function(){var custom=this.value==="Listede yok - yazacağım";document.getElementById(pair[1]).classList.toggle("show",custom);if(custom)document.getElementById(pair[1]).focus()}});
+function fillOrderNumbers(selectId,from,to,placeholder){var select=document.getElementById(selectId);select.innerHTML='<option value="">'+placeholder+'</option>';for(var i=from;i<=to;i++){var option=document.createElement("option");option.text=i;option.value=i;select.add(option)}var custom=document.createElement("option");custom.text="Listede yok - yazacağım";custom.value="Listede yok - yazacağım";select.add(custom)}
+fillOrderNumbers("orderDoor",1,300,"Kapı / bina numarası");
+fillOrderNumbers("orderFlat",1,100,"Daire numarası");
+document.getElementById("sendOrder").onclick=function(){var c=cart(),lines=Object.keys(c).filter(function(i){return c[i]>0}).map(function(i){var p=products[i];return"• "+c[i]+" x "+p[0]+" — "+(c[i]*p[1])+" ₺"}).join("\n");if(!lines){alert("Sepetiniz boş.");return}var name=document.getElementById("orderName").value.trim(),phone=document.getElementById("orderPhone").value.trim(),district=document.getElementById("orderDistrict").value,hood=addressValue("orderNeighborhood","customOrderNeighborhood"),avenue=addressValue("orderAvenue","customOrderAvenue"),street=addressValue("orderStreet","customOrderStreet"),door=addressValue("orderDoor","customOrderDoor"),flat=addressValue("orderFlat","customOrderFlat");if(!name||!phone||!district||!hood||(!avenue&&!street)||!door||!flat){alert("Ad, telefon, ilçe, mahalle, cadde/sokak, kapı ve daire bilgilerini doldurun.");return}var total=Object.keys(c).reduce(function(s,i){return s+c[i]*products[i][1]},0);var note=document.getElementById("orderNote").value.trim();var address="İstanbul / "+district+" / "+hood+(avenue?" / "+avenue+" Cad.":"")+(street?" / "+street+" Sok.":"")+" / Kapı No: "+door+" / Daire No: "+flat;var message="Merhaba, sipariş vermek istiyorum:\n\n"+lines+"\n\nToplam: "+total.toLocaleString("tr-TR")+" ₺\nAd: "+name+"\nTelefon: "+phone+"\nAdres: "+address+(note?"\nNot: "+note:"");window.open("https://wa.me/905527553402?text="+encodeURIComponent(message),"_blank")};
+function closeOrderPanel(){var panel=document.querySelector(".order-panel"),backdrop=document.getElementById("orderBackdrop");panel.style.animation="none";panel.style.transform="translateX(100%)";backdrop.style.opacity="0";setTimeout(function(){window.location.href="index.html"},180)}
+document.getElementById("orderClose").onclick=closeOrderPanel;
+document.getElementById("orderBackdrop").onclick=closeOrderPanel;
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeOrderPanel()});
+draw();
+</script>
+</body>
+</html>
