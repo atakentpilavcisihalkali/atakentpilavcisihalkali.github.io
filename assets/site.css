@@ -127,6 +127,31 @@ h1,h2,.brand-name b{font-family:Georgia,serif}
   html,body{overflow-x:hidden!important;max-width:100%!important;touch-action:pan-y!important;overscroll-behavior-x:none!important}
 }
 
+@media(max-width:780px){
+  .cart-button{
+    display:flex!important;
+    position:fixed!important;
+    right:10px!important;
+    bottom:10px!important;
+    z-index:60!important;
+    width:auto!important;
+    min-height:48px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:6px!important;
+    padding:10px 14px!important;
+    border-radius:999px!important;
+    box-shadow:0 10px 30px #0009!important
+  }
+  .cart-button b{
+    display:inline-grid!important;
+    place-items:center!important;
+    min-width:24px!important;
+    height:24px!important;
+    margin:0!important
+  }
+}
+
 /* Navigation states: no bold or font change on active/hover/visited */
 .site-header nav a,
 .site-header nav a:link,
