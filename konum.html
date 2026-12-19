@@ -15,11 +15,21 @@
 <style>
 .loc{width:100%;max-width:1180px;margin:0 auto;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
 .loc>.box,.loc>.map-frame{width:100%;height:390px;min-width:0}
+.loc>.box{display:flex;flex-direction:column;justify-content:flex-start;padding:30px}
+.loc>.box h2{margin:8px 0 14px;line-height:1.1}
+.loc>.box .phone{margin:14px 0 12px;min-height:64px}
+.loc>.box .contact-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.loc>.box .contact-actions .btn{width:100%;height:48px;min-height:48px;display:flex;align-items:center;justify-content:center;margin:0;text-align:center;padding:8px 12px;line-height:1.15}
 .map-frame{overflow:hidden}
 .map-frame iframe{display:block;width:100%;height:100%}
 @media(max-width:780px){
   .loc{grid-template-columns:minmax(0,1fr);padding:0}
-  .loc>.box,.loc>.map-frame{height:auto;min-height:390px}
+  .loc>.box,.loc>.map-frame{height:390px;min-height:390px}
+  .loc>.box{padding:20px 16px}
+  .loc>.box h2{font-size:1.6rem;margin:6px 0 10px}
+  .loc>.box .phone{min-height:54px;margin:10px 0}
+  .loc>.box .contact-actions{grid-template-columns:1fr 1fr;gap:8px}
+  .loc>.box .contact-actions .btn{min-height:46px;font-size:.78rem;padding:8px}
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Atakent Pilavcısı Halkalı","url":"https://www.atakentpilavcisi.com/","telephone":"+905527553402","image":"https://www.atakentpilavcisi.com/assets/customer/shop.webp","address":{"@type":"PostalAddress","streetAddress":"Atakent Mahallesi, 208 / 1F","addressLocality":"Halkalı, Küçükçekmece","addressRegion":"İstanbul","addressCountry":"TR"},"areaServed":["Atakent","Halkalı","Sefaköy","Küçükçekmece"]}</script>
